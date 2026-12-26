@@ -74,6 +74,14 @@
 - 範囲：状態・承認メタデータと、それに伴う概要・設計判断・変更履歴の更新。第10節の一般的な承認手順は変更しない。ライセンスは未決定のまま、他プロジェクトへの採用も行わない。
 - 再検討：承認対象本文の変更、承認内容の訂正・撤回、責任者変更が生じた場合。対象と影響を示し、小松崎浩司の判断を得る。
 
+## D010：定型処理のコード化とAIリソースの効率的利用（改訂案）
+
+- 判断案：繰り返す定型処理を原則としてPython等でコード化し、AIは判断が必要な処理に集中する（第12節）。
+- 理由：日立市気象観測データの年度別採録では、代表年の試行・検収後、再利用可能な処理と自動検証で複数年を採録できた。AIによる都度の推論を減らし、再現性と効率を両立させる。
+- 例外：単発処理やスクリプト化の保守負担が効果を上回る場合は、必要十分な方法を選ぶ。未知の帳票・異常は保留または停止して検討する。
+- 範囲：後方互換の原則を追加するVersion 1.1.0の草案。品質・検証・権限・承認の基準は変更しない。既存プロジェクトへの自動・遡及適用は行わない。
+- 依頼者の指示：2026-12-27の会話で定型処理のコード化を開発の鉄則として共通規約に追加するよう指示。改訂案の正式承認は未実施。
+
 <!-- language: en -->
 
 # Design decisions
@@ -149,3 +157,11 @@ Records started: 2026-10-25. D001–D008 describe draft-stage decisions. D009 re
 - Alternatives: Retain Draft; wait for a personally posted GitHub review.
 - Implementation scope: Status and approval metadata and corresponding overview, decision, and changelog updates. Section 10's general approval procedure is unchanged. License remains undecided; no other project adopts the standards.
 - Reconsider when: The approved body changes, approval is corrected or withdrawn, or responsibility changes. Identify the target and impact and obtain the owner's decision.
+
+## D010: Automate repetitive work and use AI resources efficiently (revision proposal)
+
+- Proposed decision: As a rule, implement repeatable routine operations in Python or another suitable tool, and focus AI on tasks requiring judgment (section 12).
+- Reason: In the Hitachi weather archive, piloting and validating representative years enabled multiple years of collection using reusable processing and automated checks. Reducing repeated AI reasoning promotes both reproducibility and efficiency.
+- Exceptions: Use a sufficiently simple method for one-off tasks or when maintenance costs outweigh the benefits of scripting. Hold or stop unknown source formats or anomalies for review.
+- Scope: A backward-compatible principle in the Version 1.1.0 draft. Quality, validation, permissions, and approvals remain unchanged. No automatic or retroactive adoption in existing projects.
+- Requester instruction: On 2026-12-27, the requester instructed adding routine-work automation to the shared standards as a development principle. Formal approval of the revision is pending.
