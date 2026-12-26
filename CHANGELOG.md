@@ -2,6 +2,12 @@
 
 # 変更履歴
 
+## 1.1.0 — Draft — 2026-12-27
+
+- 第12節「定型処理をコード化し、AIリソースを効率的に使う」を日英で追加。
+- Python等による再利用可能な処理、代表例の試行、構造不一致への対応、トークン消費の削減を明文化。
+- 品質・検証・権限・承認の基準は維持。正式承認および既存プロジェクトへの採用は未実施。
+
 ## 1.0.0 — Approved — 2026-10-26
 
 - 小松崎浩司の会話での明示的な指示に基づき、Version 1.0.0を正式承認済みに変更。
@@ -27,6 +33,12 @@
 <!-- language: en -->
 
 # Changelog
+
+## 1.1.0 — Draft — 2026-12-27
+
+- Added section 12, “Automate repetitive work and use AI resources efficiently,” in Japanese and English.
+- Documented reusable processing with Python or other suitable tools, representative pilots, incompatible-format handling, and reduced token consumption.
+- Retained quality, validation, permissions, and approval requirements. Formal approval and adoption in existing projects are pending.
 
 ## 1.0.0 — Approved — 2026-10-26
 
