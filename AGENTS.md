@@ -1,16 +1,11 @@
 ---
-version: "1.0.0"
-status: Approved
+version: "1.1.0"
+status: Draft
 established: "2026-10-25"
-revised: "2026-10-26"
+revised: "2026-12-27"
 author: "Hiroshi (Kōji) Komatsuzaki"
 authoritative_language: Japanese
-approval_record: "https://github.com/kojikomatsuzaki/development-standards/pull/4"
-approved_date: "2026-10-26"
-approved_by: "Hiroshi (Kōji) Komatsuzaki"
-approved_revision: "fef2d0598f1f828cf18265894d06b2b0de019486"
-approval_source: conversation
-approval_recorded_by: "ChatGPT (AI agent)"
+approval_record: null
 ---
 
 <!-- language: ja -->
@@ -142,6 +137,18 @@ SSH署名は任意です。AIに管理者の秘密鍵を渡しません。ブラ
 
 権限や機能がなく実施できなかったことを、実施済みと説明しません。小松崎浩司の承認記録を捏造しません。
 
+## 12. 定型処理をコード化し、AIリソースを効率的に使う
+
+同じ手法で繰り返す取得、変換、集計、検証、生成などの定型処理は、原則としてPythonなどで再利用可能なコードにしてください。すでに作成したコードを確認し、利用できるものは再利用します。処理の性質に応じて、Python以外の適切な手段も選べます。
+
+- AIは情報設計、処理の設計、例外の判断、改善、独立検収など、判断が必要な仕事に集中します。
+- 初めて扱う資料形式は少量または代表例で試行し、構造、入出力、変換規則、検証方法を確認します。互換性が確認できた範囲は同じコードで処理し、未知の形式や異常を検出した場合は無理に変換せず、保留または停止して再検討します。
+- スクリプト化した処理は再実行できるようにし、入力、出力、設定、依存関係、実行方法、例外時の動作を記録してください。人が読み、修正できる構成を優先します。
+- 同じ作業をAIが毎回推論することを避け、トークン消費と処理時間を削減します。ただし、単発の簡単な処理まで無理にコード化せず、再利用の効果と実装・保守の負担を比較します。
+- 効率化を理由に、原資料の忠実な保持、品質、再現性、自動検証、必要な独立検収、承認手順を省略しません。コード化は権限の拡大や承認の省略を意味しません。
+
+AIに同じ仕事を何度もさせるのではなく、同じ仕事を何度でも実行できる仕組みをAIに作らせます。
+
 <!-- language: en -->
 
 # Development standards
@@ -270,3 +277,15 @@ Keep diffs small and avoid unrelated formatting or replacement. Preserve existin
 Where relevant, check data contracts, adapter compatibility, source/output correspondence, and preservation of characters and provenance. Distinguish completed work, changed files, verification results, unverified items, and outstanding work.
 
 Do not claim unavailable operations were performed or fabricate approval records from Hiroshi (Kōji) Komatsuzaki.
+
+## 12. Automate repetitive work and use AI resources efficiently
+
+As a rule, implement repeatable operations such as retrieval, transformation, aggregation, validation, and generation as reusable code, using Python or another suitable tool. Check existing code first and reuse it where appropriate. Choose an alternative to Python when better suited to the task.
+
+- Focus AI on work requiring judgment: information design, process design, exception handling, improvements, and independent validation.
+- Pilot an unfamiliar source format with a small or representative sample. Verify its structure, inputs and outputs, transformation rules, and validation method. Process confirmed compatible inputs with the same code; when an unknown format or anomaly is detected, hold or stop the affected work for reconsideration rather than forcing a conversion.
+- Make scripted operations reproducible. Document inputs, outputs, configuration, dependencies, execution instructions, and behavior on exceptions. Prioritize code that people can read and modify.
+- Avoid making AI reason through the same work each time, reducing token consumption and processing time. Do not overengineer simple one-off tasks; balance the benefits of reuse against implementation and maintenance costs.
+- Never sacrifice faithful preservation of sources, quality, reproducibility, automated validation, necessary independent validation, or approval procedures for efficiency. Automation does not expand authority or waive approvals.
+
+Instead of asking AI to perform the same work repeatedly, ask AI to build a mechanism that can perform it repeatedly.
