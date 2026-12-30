@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from build_site import DOCUMENTS, OUTPUT, ROOT, read_document, read_metadata, render_markdown
+from build_site import DOCUMENTS, PAGES, OUTPUT, ROOT, REPOSITORY_URL, read_document, read_metadata, render_markdown
 
 
 class PageInspector(HTMLParser):
@@ -56,7 +56,7 @@ class PageInspector(HTMLParser):
 def check():
     metadata = read_metadata()
     pages = sorted(OUTPUT.rglob("*.html"))
-    assert len(pages) == 8, "Expected exactly 8 generated pages"
+    assert len(pages) == len(PAGES) * 2, "Expected both languages for each page"
     inspectors = {}
     for path in pages:
         content = path.read_text(encoding="utf-8")
@@ -69,12 +69,17 @@ def check():
         assert inspector.language_switches == 1, path
         assert inspector.disclosure_count == 1, path
         assert inspector.navigation["document-tabs"] == inspector.navigation["menu-panel"], path
-        assert len(inspector.navigation["document-tabs"]) == 4, path
+        assert len(inspector.navigation["document-tabs"]) == len(PAGES), path
         assert inspector.current_pages == [path.name, path.name], path
         assert metadata["version"] in content and metadata["status"] in content, path
-        filename = next(name for name, value in DOCUMENTS.items() if value[0] == path.name)
+        filename = next(name for name, value in PAGES.items() if value[0] == path.name)
         _, translations = read_document(filename)
         assert render_markdown(translations[language]) in content, "Source mismatch"
+        if filename == "GUIDE.md":
+            for document, (destination, _, _) in DOCUMENTS.items():
+                assert destination in inspector.links, document
+                assert any(link.startswith(REPOSITORY_URL + "/blob/") and link.endswith("/" + document)
+                           for link in inspector.links), document
 
     for path, inspector in inspectors.items():
         for link in inspector.links:
@@ -89,14 +94,14 @@ def check():
                 assert target in inspectors, f"Fragment on non-HTML file: {link}"
                 assert unquote(parts.fragment) in inspectors[target].ids, link
 
-    source_files = [ROOT / name for name in DOCUMENTS]
+    source_files = [ROOT / name for name in PAGES]
     source_files += [ROOT / "assets/style.css", *sorted((ROOT / "scripts").glob("*.py"))]
     for path in source_files:
         raw = path.read_bytes()
         assert not raw.startswith(b"\xef\xbb\xbf"), f"Unexpected BOM: {path}"
         assert b"\r" not in raw and raw.endswith(b"\n"), path
         raw.decode("utf-8")
-    print("PASS: 8 pages, matching menus, current-page markers, language/internal links, metadata, source correspondence, UTF-8/LF")
+    print(f"PASS: {len(pages)} pages, matching menus, current-page markers, language/internal links, metadata, source correspondence, UTF-8/LF")
     print("External URLs and live Pages publication require separate verification.")
 
 

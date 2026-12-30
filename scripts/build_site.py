@@ -1,4 +1,4 @@
-"""Generate both languages from the same four authoritative Markdown files.
+"""Generate both languages from four authoritative documents and the educational guide.
 
 No document body is stored in a display template. Metadata belongs to AGENTS.md;
 the HTML is disposable and is never committed back into the source repository.
@@ -29,6 +29,9 @@ DOCUMENTS = {
     "DECISIONS.md": ("decisions.html", "設計判断", "Decisions"),
     "CHANGELOG.md": ("changelog.html", "変更履歴", "Changelog"),
 }
+
+# The guide is explanatory, not a fifth normative document.
+PAGES = {"GUIDE.md": ("guide.html", "図解ガイド", "Visual guide"), **DOCUMENTS}
 
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -100,10 +103,21 @@ def render_markdown(source):
     return rendered
 
 
+def render_guide_sources(language, reference):
+    """Use the build reference so readers can recover the exact original documents."""
+    english = language == "en"
+    source_label = "Markdown source" if english else "Markdown原文"
+    return '<ul class="guide-source-list">' + "".join(
+        f'<li><a href="{destination}">{en_title if english else ja_title}</a>'
+        f'<a href="{REPOSITORY_URL}/blob/{reference}/{filename}">{filename} · {source_label}</a></li>'
+        for filename, (destination, ja_title, en_title) in DOCUMENTS.items()
+    ) + "</ul>"
+
+
 def render_page(filename, language, metadata, reference):
     _, sections = read_document(filename)
     english = language == "en"
-    output_name, japanese_title, english_title = DOCUMENTS[filename]
+    output_name, japanese_title, english_title = PAGES[filename]
     title = english_title if english else japanese_title
     prefix = "../" if english else ""
     other_language_url = prefix + output_name if english else "en/" + output_name
@@ -118,7 +132,7 @@ def render_page(filename, language, metadata, reference):
         f'<a href="{destination}"'
         + (' aria-current="page"' if document == filename else "")
         + f'>{en_title if english else ja_title}</a>'
-        for document, (destination, ja_title, en_title) in DOCUMENTS.items()
+        for document, (destination, ja_title, en_title) in PAGES.items()
     )
     esc = html.escape
     draft_notice = (
@@ -140,6 +154,7 @@ def render_page(filename, language, metadata, reference):
         f'<a href="{REPOSITORY_URL}/commit/{reference}">{reference[:12]}</a>'
         if reference != "main" else "Local preview / ローカル確認"
     )
+    guide_sources = render_guide_sources(language, reference) if filename == "GUIDE.md" else ""
     return f'''<!doctype html>
 <html lang="{language}">
 <head>
@@ -176,7 +191,7 @@ def render_page(filename, language, metadata, reference):
       <p class="author">{esc(metadata['author'])} · Authoritative Language: {esc(metadata['authoritative_language'])}</p>
       {approval_link}
     </aside>
-    <main id="content" tabindex="-1">{render_markdown(sections[language])}</main>
+    <main id="content" tabindex="-1">{render_markdown(sections[language])}{guide_sources}</main>
     <footer>
       <p><a href="{REPOSITORY_URL}/blob/{reference}/{filename}">{labels['source']}</a> · <a href="{REPOSITORY_URL}/commits/{reference}/{filename}">{labels['history']}</a> · <a href="{REPOSITORY_URL}">GitHub</a></p>
       <p>Build: {commit_link} · <a href="https://kojikomatsuzaki.github.io/">{'Personal site' if english else '個人サイト'}</a></p>
@@ -198,13 +213,13 @@ def main():
     (OUTPUT / "assets").mkdir()
     shutil.copy2(ROOT / "assets/style.css", OUTPUT / "assets/style.css")
     (OUTPUT / ".nojekyll").touch()
-    for filename, (destination, _, _) in DOCUMENTS.items():
+    for filename, (destination, _, _) in PAGES.items():
         for language in ("ja", "en"):
             directory = OUTPUT / "en" if language == "en" else OUTPUT
             (directory / destination).write_text(
                 render_page(filename, language, metadata, reference), encoding="utf-8"
             )
-    print(f"Built 8 pages: {metadata['version']} / {metadata['status']}")
+    print(f"Built {len(PAGES) * 2} pages: {metadata['version']} / {metadata['status']}")
 
 
 if __name__ == "__main__":

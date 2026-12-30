@@ -69,7 +69,7 @@ PRに、変更理由、影響、対象版、検証結果を書いてください
 
 ## サイトを保守するには
 
-4つのMarkdownが本文の正本です。`scripts/build_site.py` が日英のHTMLを生成し、GitHub ActionsがPagesへ公開します。本文をHTMLに転記して管理する必要はありません。
+4つのMarkdownが本文の正本です。`scripts/build_site.py` が日英のHTMLを生成し、GitHub ActionsがPagesへ公開します。本文をHTMLに転記して管理する必要はありません。学習用の図解ガイドは別の説明資料 `GUIDE.md` から生成し、規約情報と4原文へのリンクはビルド時に設定します。ガイドは規約の正本ではありません。
 
 各Markdownでは、行頭の `<!-- language: ja -->` と `<!-- language: en -->` で言語を分けます。CSSは `assets/style.css` の1ファイルです。文書メニューはHTMLとCSSで動き、閲覧時のJavaScript、外部CDN、GitHub APIは使いません。
 
@@ -158,7 +158,7 @@ Publication or merging alone is not formal approval. Approved status, license se
 
 ## How to maintain the site
 
-The four Markdown documents are authoritative. `scripts/build_site.py` generates Japanese and English HTML, and GitHub Actions publishes it to Pages. No manually maintained HTML copy of the body is needed.
+The four Markdown documents are authoritative. `scripts/build_site.py` generates Japanese and English HTML, and GitHub Actions publishes it to Pages. No manually maintained HTML copy of the body is needed. The educational visual guide is generated separately from explanatory source `GUIDE.md`; its standards metadata and links to the four original documents are set at build time. The guide is not a normative source.
 
 Separate languages with standalone lines `<!-- language: ja -->` and `<!-- language: en -->`. CSS lives in `assets/style.css`. Navigation uses HTML and CSS; reading requires no JavaScript, external CDN, or GitHub API.
 
