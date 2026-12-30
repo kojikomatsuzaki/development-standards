@@ -2,6 +2,11 @@
 
 # 変更履歴
 
+## 3.0.0 — Draft — 2026-12-31
+
+- 第11節にCI/CDの限界、リスクに応じた検証、独立検収・監査、人間の公開判断、フィードバックと回帰テストを追加する提案。
+- D012に理由と影響を記録。2.0.0の承認は維持し、正式承認・タグ発行・他プロジェクトへの採用は未実施。
+
 ## 2.0.0 — Approved — 2026-12-30
 
 - 小松崎浩司が本文コミット `2ad9ca868bec79124c5f745e15b9d16589e35c5f` を会話で明示承認。本文変更なし。承認記録はPR #6（AI転記）。
@@ -37,6 +42,11 @@
 <!-- language: en -->
 
 # Changelog
+
+## 3.0.0 — Draft — 2026-12-31
+
+- Propose adding CI/CD limits, risk-proportionate verification, independent acceptance checks and audits, human release decisions, feedback, and regression tests to section 11.
+- D012 records rationale and impact. Retain 2.0.0 approval; formal approval, tagging, and adoption by other projects remain pending.
 
 ## 2.0.0 — Approved — 2026-12-30
 
