@@ -83,6 +83,13 @@
 - 版と影響：新たな義務を追加するため、2.0.0 Draftを提案する。1.0.0の承認・固定採用は維持し、既存プロジェクトへ自動・遡及適用しない。
 - 承認：2026-12-30の会話で共通規約への記載を提案された。本文の正式承認は未実施。
 
+## D011：Version 2.0.0の正式承認
+
+- 2026-12-30、小松崎浩司が対象本文SHAを明示した確認質問に「この本文を正式承認する」と回答した。
+- 承認対象：コミット `2ad9ca868bec79124c5f745e15b9d16589e35c5f` の規約本文（日英）。本文は変更せず、承認メタデータと関連説明だけを更新する。
+- [承認記録](https://github.com/kojikomatsuzaki/development-standards/pull/6)は会話からのAI転記。本人によるGitHubレビューとは区別する。
+- 1.0.0の承認は維持し、ライセンスは未決定。他プロジェクトへの採用は個別承認・固定参照とする。過去の作業に遡及適用しない。
+
 <!-- language: en -->
 
 # Design decisions
@@ -167,3 +174,10 @@ Records started: 2026-10-25. D001–D008 describe draft-stage decisions. D009 re
 - Alternatives: Uniform rounding at ingestion, discarding display formats, or assigning inferred precision by observed element. Each may lose source information or produce unsupported presentation.
 - Version and impact: Propose 2.0.0 Draft because the change adds obligations. Retain 1.0.0 approval and fixed adoption; no automatic or retroactive adoption by existing projects.
 - Approval: The requester proposed inclusion in the shared standards on 2026-12-30. Formal approval of the text remains pending.
+
+## D011: Formal approval of Version 2.0.0
+
+- On 2026-12-30, Hiroshi (Kōji) Komatsuzaki answered “この本文を正式承認する” (formally approve this body) to a question identifying the exact reviewed SHA.
+- Approved scope: Japanese and English standards body at commit `2ad9ca868bec79124c5f745e15b9d16589e35c5f`. The body remains unchanged; only approval metadata and related explanatory records are updated.
+- The [approval record](https://github.com/kojikomatsuzaki/development-standards/pull/6) is an AI transcription of the conversation, not a personal GitHub review.
+- Retain approval of 1.0.0; license remains undecided. Adoption in other projects requires separate approval and fixed references, without retroactive application.

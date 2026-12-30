@@ -46,7 +46,7 @@ https://github.com/kojikomatsuzaki/development-standards/blob/<承認対象SHA>/
 
 ## 現在の公開状態
 
-**Version 2.0.0は承認待ちの草案（Draft）です。** 原資料の保存値・型・表示書式の保全と検証を第3節に追加する提案です。従来の承認済み版はVersion 1.0.0です。
+**Version 2.0.0は承認済み（Approved）です。** 原資料の保存値・型・表示書式の保全と検証を第3節に追加しました。2026-12-30、小松崎浩司が本文コミット `2ad9ca868bec79124c5f745e15b9d16589e35c5f` を会話で明示承認しました。[承認記録](https://github.com/kojikomatsuzaki/development-standards/pull/6)はAIによる会話からの転記です。従来のVersion 1.0.0の承認も保持します。
 
 1.0.0は小松崎浩司が会話で明示的に承認し、2026-10-26に状態へ反映しました。[承認記録](https://github.com/kojikomatsuzaki/development-standards/pull/4)には、承認対象のコミットと会話からの転記であることを記録しています。本人によるGitHubレビューとは区別します。
 
@@ -135,7 +135,7 @@ If a project needs a local copy, retain the upstream version and SHA. It is not 
 
 ## Current publication status
 
-**Version 2.0.0 is a Draft awaiting approval.** It proposes adding preservation and verification of stored source values, types, and display formats to section 3. Version 1.0.0 remains the previously approved version.
+**Version 2.0.0 is Approved.** Section 3 now covers preservation and verification of stored source values, types, and display formats. On 2026-12-30, Hiroshi (Kōji) Komatsuzaki explicitly approved body commit `2ad9ca868bec79124c5f745e15b9d16589e35c5f` in conversation. The [approval record](https://github.com/kojikomatsuzaki/development-standards/pull/6) is an AI transcription. Version 1.0.0 approval is retained.
 
 Hiroshi (Kōji) Komatsuzaki explicitly approved Version 1.0.0 in the conversation of 2026-10-26; the status was updated on 2026-10-26. The [approval record](https://github.com/kojikomatsuzaki/development-standards/pull/4) identifies the reviewed commit and states that AI transcribed the conversation. It is distinct from a GitHub review posted personally by the owner.
 

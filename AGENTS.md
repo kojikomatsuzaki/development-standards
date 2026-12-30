@@ -1,11 +1,16 @@
 ---
 version: "2.0.0"
-status: Draft
+status: Approved
 established: "2026-10-25"
 revised: "2026-12-30"
 author: "Hiroshi (Kōji) Komatsuzaki"
 authoritative_language: Japanese
-approval_record: null
+approval_record: "https://github.com/kojikomatsuzaki/development-standards/pull/6"
+approved_date: "2026-12-30"
+approved_by: "Hiroshi (Kōji) Komatsuzaki"
+approved_revision: "2ad9ca868bec79124c5f745e15b9d16589e35c5f"
+approval_source: conversation
+approval_recorded_by: "ChatGPT (AI agent)"
 ---
 
 <!-- language: ja -->
