@@ -95,3 +95,25 @@ footer p { margin-block: .35rem; }
   pre { white-space: pre-wrap; }
   h2 { break-after: avoid; }
 }
+
+/* ==========================================
+   Educational visual guide
+========================================== */
+.guide-diagram { max-width: 46rem; margin-block: 1.5rem; padding: clamp(.7rem, 3vw, 1.5rem); background: var(--wash); border: 1px solid var(--border); border-radius: .6rem; }
+.guide-node { display: grid; gap: .2rem; padding: .7rem; text-align: center; background: var(--paper); border: 1px solid var(--border); border-radius: .4rem; min-width: 0; }
+.guide-node span, .guide-process span, .guide-feedback span { display: block; font-size: .9rem; color: var(--muted); }
+.guide-key { border: 2px solid var(--blue); }
+.guide-arrow { text-align: center; font-size: 1.8rem; line-height: 1.5; color: var(--blue); }
+.guide-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.guide-process { list-style: decimal; padding-left: 2rem; margin: 0; }
+.guide-process li { padding: .65rem .85rem; border: 1px solid var(--border); border-left: 3px solid var(--blue); background: var(--paper); border-radius: .35rem; }
+.guide-process li + li { margin-top: .75rem; }
+.guide-process li::marker { font-weight: 700; color: var(--ink); }
+.guide-feedback { margin-top: 1rem; padding: .8rem; border: 1px dashed var(--blue); border-radius: .4rem; }
+.guide-source-list { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.guide-source-list li { display: grid; gap: .35rem; margin: 0; padding: .8rem; border: 1px solid var(--border); border-radius: .4rem; }
+.guide-source-list li a:first-child { font-weight: 700; }
+.guide-source-list li a:last-child { font-size: .85rem; }
+@media (max-width: 440px) {
+  .guide-branches, .guide-source-list { grid-template-columns: 1fr; }
+}
