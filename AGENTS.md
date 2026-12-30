@@ -1,16 +1,11 @@
 ---
-version: "2.0.0"
-status: Approved
+version: "3.0.0"
+status: Draft
 established: "2026-10-25"
-revised: "2026-12-30"
+revised: "2026-12-31"
 author: "Hiroshi (Kōji) Komatsuzaki"
 authoritative_language: Japanese
-approval_record: "https://github.com/kojikomatsuzaki/development-standards/pull/6"
-approved_date: "2026-12-30"
-approved_by: "Hiroshi (Kōji) Komatsuzaki"
-approved_revision: "2ad9ca868bec79124c5f745e15b9d16589e35c5f"
-approval_source: conversation
-approval_recorded_by: "ChatGPT (AI agent)"
+approval_record: null
 ---
 
 <!-- language: ja -->
@@ -154,6 +149,17 @@ SSH署名は任意です。AIに管理者の秘密鍵を渡しません。ブラ
 
 権限や機能がなく実施できなかったことを、実施済みと説明しません。小松崎浩司の承認記録を捏造しません。
 
+### CI/CDの限界を理解し、品質保証と責任の範囲を明確にする
+
+CI（Continuous Integration、継続的インテグレーション）は、変更の統合と検証を継続・自動化する開発手法です。CD（Continuous Delivery / Deployment、継続的デリバリー／デプロイメント）は、検証した成果物を配布可能な状態にする、または公開・配備する工程です。
+
+**CIの合格は、定義され実行された検査に合格したことを示すものであり、成果物の完全性や未検査事項の正しさを保証しません。** 品質保証は、リスクを認識・低減し、残るリスクを明示し、公開・受入の判断責任を明確にするために行います。
+
+- 変更の影響範囲とリスクに応じて検証対象、方法、合格条件、未検証事項を定めます。小さな文言修正と正本データの変更、不可逆・広範な変更では検証水準を変えて構いません。速度・作業負担と品質保証のトレードオフを考慮し、必要十分な検証を選びます。
+- 自動検査（CI）、実装者とは独立した検収（カウンターチェック）、検証方法・根拠・証跡の監査、公開・受入判断を区別します。重大な変更では独立検収と、必要に応じた独立証跡監査を行い、初回の判断を単に追認しません。同じAIによる自己点検は独立検証として扱いません。
+- CDによる配布・公開・配備の前に、変更に応じた検証結果、未解決事項、残存リスク、責任者と判断範囲を明らかにします。第10節に従い、小松崎浩司が受入・公開を判断します。自動化は承認記録や判断責任の代わりにはなりません。明示承認済みの変更や運用範囲で行う自動配備は、その承認範囲を超えません。
+- 公開後の不具合や新たな発見はフィードバックとして記録し、影響と原因を調査して修正案を作ります。再現可能な見落としは可能な限り回帰テスト・検証規則に追加し、修正も必要な検証と承認を経ます。過去の検査合格を理由に、新たな疑義を退けません。
+
 <!-- language: en -->
 
 # Development standards
@@ -294,3 +300,14 @@ Keep diffs small and avoid unrelated formatting or replacement. Preserve existin
 Where relevant, check data contracts, adapter compatibility, source/output correspondence, and preservation of characters and provenance. Distinguish completed work, changed files, verification results, unverified items, and outstanding work.
 
 Do not claim unavailable operations were performed or fabricate approval records from Hiroshi (Kōji) Komatsuzaki.
+
+### Understand the limits of CI/CD and clarify quality assurance and responsibility
+
+CI (Continuous Integration) is a development practice that continuously integrates changes and automates verification. CD (Continuous Delivery / Deployment) prepares verified deliverables for distribution, or releases or deploys them.
+
+**Passing CI means that the defined and executed checks passed; it does not guarantee completeness or the correctness of untested aspects.** Quality assurance identifies and reduces risks, makes residual risks explicit, and clarifies accountability for release and acceptance decisions.
+
+- Define verification scope, methods, pass criteria, and unverified items in proportion to the impact and risk of a change. Small wording corrections may warrant a different level of verification from changes to authoritative data or irreversible or wide-ranging changes. Consider the trade-off between speed, effort, and quality assurance, and choose sufficient verification without unnecessary work.
+- Distinguish automated checks (CI), acceptance checks independent of the implementer (counter-checks), audits of verification methods and evidence, and release or acceptance decisions. For significant changes, perform independent acceptance checks and, where needed, independent evidence audits; do not merely affirm the initial judgment. Self-checks by the same AI do not count as independent verification.
+- Before distribution, release, or deployment through CD, clarify the relevant verification results, unresolved items, residual risks, responsible person, and scope of the decision. Hiroshi (Kōji) Komatsuzaki makes acceptance and release decisions under section 10. Automation does not substitute for recorded approval or decision accountability. Automated deployment within a previously explicitly approved change or operational scope must not exceed that approval.
+- Record post-release defects and new findings as feedback, investigate their impact and causes, and propose corrections. Turn reproducible omissions into regression tests or verification rules whenever practical; corrections also undergo appropriate verification and approval. Do not dismiss new concerns merely because earlier checks passed.
