@@ -2,6 +2,16 @@
 
 # 変更履歴
 
+## 2.0.0 — Approved — 2026-12-30
+
+- 小松崎浩司が本文コミット `2ad9ca868bec79124c5f745e15b9d16589e35c5f` を会話で明示承認。本文変更なし。承認記録はPR #6（AI転記）。
+- ライセンスは未決定。既存プロジェクトへの採用は別途判断する。
+
+## 2.0.0 — Draft — 2026-12-30
+
+- 第3節に原資料の内部値・型・表示書式の分離、全採録範囲の調査・照合、根拠のない丸め・推定の回避を追加する提案。
+- D010に気象アーカイブでの発見、設計理由、影響を記録。正式承認・タグ発行・既存プロジェクトへの適用は未実施。
+
 ## 1.0.0 — Approved — 2026-10-26
 
 - 小松崎浩司の会話での明示的な指示に基づき、Version 1.0.0を正式承認済みに変更。
@@ -27,6 +37,16 @@
 <!-- language: en -->
 
 # Changelog
+
+## 2.0.0 — Approved — 2026-12-30
+
+- Hiroshi (Kōji) Komatsuzaki explicitly approved body commit `2ad9ca868bec79124c5f745e15b9d16589e35c5f` in conversation. No body changes. Approval record: PR #6 (AI transcription).
+- License remains undecided. Adoption in existing projects is a separate decision.
+
+## 2.0.0 — Draft — 2026-12-30
+
+- Propose adding separation of stored source values, types, and display formats, full-scope investigation and comparison, and avoidance of unsupported rounding or inference to section 3.
+- D010 records the weather archive finding, design rationale, and impact. Formal approval, tagging, and adoption by existing projects remain pending.
 
 ## 1.0.0 — Approved — 2026-10-26
 
