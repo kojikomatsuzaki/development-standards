@@ -74,6 +74,15 @@
 - 範囲：状態・承認メタデータと、それに伴う概要・設計判断・変更履歴の更新。第10節の一般的な承認手順は変更しない。ライセンスは未決定のまま、他プロジェクトへの採用も行わない。
 - 再検討：承認対象本文の変更、承認内容の訂正・撤回、責任者変更が生じた場合。対象と影響を示し、小松崎浩司の判断を得る。
 
+## D010：原資料の保存値と表示書式の分離（提案）
+
+- 判断案：第3節に、原資料の内部値・型・表示書式を分離して保全し、全採録範囲で調査・照合する規定を追加する。
+- 理由：日立市天気相談所観測データアーカイブの本山観測所2011年6月1日1時の気温では、原Excelの内部値が 7.769999980926514、表示書式が `0.0`（7.8℃）だった。内部値を失わず、原資料の表示意図も再現できる設計が必要である。表示書式は測器の精度を証明しない。
+- 根拠：[原Excelの保存値・セル表示書式の調査方針](https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/48b06d3460721ced4fd56a5c88981c6cc04a8991/docs/source-format-audit.md)。全件監査は別工程であり、完了を前提としない。
+- 代替案：保存時に一律に丸める、表示書式を捨てる、観測要素ごとに推定桁数を固定する。いずれも原資料の情報を失う、または根拠のない表示につながるため採用しない。
+- 版と影響：新たな義務を追加するため、2.0.0 Draftを提案する。1.0.0の承認・固定採用は維持し、既存プロジェクトへ自動・遡及適用しない。
+- 承認：2026-12-30の会話で共通規約への記載を提案された。本文の正式承認は未実施。
+
 <!-- language: en -->
 
 # Design decisions
@@ -149,3 +158,12 @@ Records started: 2026-10-25. D001–D008 describe draft-stage decisions. D009 re
 - Alternatives: Retain Draft; wait for a personally posted GitHub review.
 - Implementation scope: Status and approval metadata and corresponding overview, decision, and changelog updates. Section 10's general approval procedure is unchanged. License remains undecided; no other project adopts the standards.
 - Reconsider when: The approved body changes, approval is corrected or withdrawn, or responsibility changes. Identify the target and impact and obtain the owner's decision.
+
+## D010: Separate stored source values and display formats (proposal)
+
+- Proposed decision: Add rules to section 3 for preserving stored source values, types, and display formats separately and investigating and comparing the entire collected scope.
+- Reason: In the Hitachi Weather Data Archive, the original Excel temperature cell for Motoyama Station, June 1, 2011 at 01:00, held 7.769999980926514 with format `0.0` (7.8°C). The design needs to preserve stored values and reproduce the source's presentation intent. Display format does not establish instrument accuracy.
+- Evidence: [Original Excel value and cell display-format audit policy](https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/48b06d3460721ced4fd56a5c88981c6cc04a8991/docs/source-format-audit.md). The exhaustive audit is a separate process; completion is not assumed.
+- Alternatives: Uniform rounding at ingestion, discarding display formats, or assigning inferred precision by observed element. Each may lose source information or produce unsupported presentation.
+- Version and impact: Propose 2.0.0 Draft because the change adds obligations. Retain 1.0.0 approval and fixed adoption; no automatic or retroactive adoption by existing projects.
+- Approval: The requester proposed inclusion in the shared standards on 2026-12-30. Formal approval of the text remains pending.

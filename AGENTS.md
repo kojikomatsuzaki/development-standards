@@ -1,16 +1,11 @@
 ---
-version: "1.0.0"
-status: Approved
+version: "2.0.0"
+status: Draft
 established: "2026-10-25"
-revised: "2026-10-26"
+revised: "2026-12-30"
 author: "Hiroshi (Kōji) Komatsuzaki"
 authoritative_language: Japanese
-approval_record: "https://github.com/kojikomatsuzaki/development-standards/pull/4"
-approved_date: "2026-10-26"
-approved_by: "Hiroshi (Kōji) Komatsuzaki"
-approved_revision: "fef2d0598f1f828cf18265894d06b2b0de019486"
-approval_source: conversation
-approval_recorded_by: "ChatGPT (AI agent)"
+approval_record: null
 ---
 
 <!-- language: ja -->
@@ -40,6 +35,18 @@ approval_recorded_by: "ChatGPT (AI agent)"
 データと表示を分け、Web、CSV、JSONなどを正本から生成してください。正本の場所、生成方法、生成物を明示し、生成物は手で修正しません。
 
 資料を扱う場合は、原資料、一次転記、正規化したデータ、表示用データを区別します。原資料の表記、出典、不確かな点を残してください。推定値を確定値として扱わず、変換や補正の理由も記録します。
+
+### 原資料の保存値と表示書式を区別する
+
+表計算ファイルやデータベース等から採録する場合は、表示された文字列だけでなく、読み取れる内部値、データ型、単位、表示書式を区別して調査・記録してください。原資料が内部値を提供している場合は、精度を落とさずに正本へ保持し、表示桁数による丸めや整形は表示・配布用データの生成時に行います。
+
+- 数値、文字列、日付・時刻、論理値、空欄、エラー、数式とその結果などを、取得できる範囲で区別します。表示書式によって隠れた桁や先頭のゼロを失わないようにします。
+- 全採録範囲（資料、期間、項目、シート等）を調査対象とし、原資料内の位置、適用書式、例外、未提供・未調査・解析不能を記録します。一部の資料を根拠に全体へ書式を推定適用しません。
+- 内部値の数値表現、ファイル内の物理的な格納方式、画面の表示桁数、測定精度・分解能は別の概念です。根拠なく一方から他方を断定しません。
+- 原資料の識別情報（URL、版、可能ならハッシュ）、取得・解析方法、正本との照合結果を残します。表示書式は対象となる正本値との対応を検証してから反映します。
+- 内部値や原書式を取得できない場合は、推測による補完を避け、取得できた情報と制約を記録します。既存正本を無断で丸め直さず、修正が必要なら理由・差分・検証結果を示して承認を得ます。
+
+書式のメタデータは正本の値と区別して機械可読な形で管理し、必要に応じて表示用データを生成します。採録範囲、未検証事項、表示方針はREADME等に明記し、利用者が保存値と表示値を区別できるようにしてください。
 
 ## 4. 処理の責任と、外部との接続を分ける
 
@@ -169,6 +176,18 @@ Organize data structures, metadata, naming, and responsibilities before implemen
 Separate data from presentation. Generate Web, CSV, JSON, and other outputs from an identified authoritative source. Document its location, the generation method, and the outputs. Do not hand-edit generated files.
 
 Distinguish original materials, first transcriptions, normalized data, and presentation data. Preserve original notation, sources, and uncertainty. Do not present estimates as confirmed facts. Record why data was transformed or corrected.
+
+### Distinguish stored source values from display formats
+
+When collecting data from spreadsheets, databases, or similar materials, investigate and document accessible stored values, data types, units, and display formats separately rather than retaining only displayed strings. If the source provides stored values, preserve them in the authoritative data without loss of precision; apply display rounding and formatting when generating presentation or distribution outputs.
+
+- Distinguish numbers, strings, dates and times, Boolean values, blanks, errors, formulas and their results to the extent accessible. Avoid losing hidden digits or leading zeros through display formatting.
+- Cover the entire collected scope (sources, periods, fields, sheets, and so on). Record source locations, applied formats, exceptions, and unavailable, uninvestigated or unreadable items. Do not infer a format for the entire collection from a subset.
+- Numerical representation, physical file encoding, displayed decimal places, and measurement accuracy or resolution are distinct concepts. Do not infer one from another without evidence.
+- Retain source identifiers (URL, version, and a hash where possible), retrieval and parsing methods, and comparison results against the authoritative data. Verify the mapping to authoritative values before applying source display formats.
+- When stored values or original formats cannot be obtained, avoid speculative reconstruction; document what was accessible and its limitations. Do not silently reround existing authoritative values. If corrections are needed, present the rationale, diff, and verification results for approval.
+
+Maintain format metadata separately from authoritative values in machine-readable form, generating presentation data as needed. Document collection coverage, unverified items, and display policy in the README or equivalent so users can distinguish stored from displayed values.
 
 ## 4. Separate responsibilities and external connections
 

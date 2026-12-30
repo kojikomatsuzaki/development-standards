@@ -46,9 +46,11 @@ https://github.com/kojikomatsuzaki/development-standards/blob/<承認対象SHA>/
 
 ## 現在の公開状態
 
-**Version 1.0.0は承認済み（Approved）です。** 小松崎浩司が会話で明示的に承認し、2026-10-26に状態へ反映しました。[承認記録](https://github.com/kojikomatsuzaki/development-standards/pull/4)には、承認対象のコミットと会話からの転記であることを記録しています。本人によるGitHubレビューとは区別します。
+**Version 2.0.0は承認待ちの草案（Draft）です。** 原資料の保存値・型・表示書式の保全と検証を第3節に追加する提案です。従来の承認済み版はVersion 1.0.0です。
 
-規約本文の承認対象はコミット `fef2d0598f1f828cf18265894d06b2b0de019486` です。正式な状態と承認情報はAGENTS.md冒頭のYAMLで確認できます。ライセンスの決定や、他プロジェクトでの採用は別の判断です。
+1.0.0は小松崎浩司が会話で明示的に承認し、2026-10-26に状態へ反映しました。[承認記録](https://github.com/kojikomatsuzaki/development-standards/pull/4)には、承認対象のコミットと会話からの転記であることを記録しています。本人によるGitHubレビューとは区別します。
+
+1.0.0の規約本文の承認対象はコミット `fef2d0598f1f828cf18265894d06b2b0de019486` です。新版の状態はAGENTS.md冒頭のYAMLで確認できます。1.0.0の承認情報は固定参照・承認記録に残ります。ライセンスの決定や、他プロジェクトでの採用は別の判断です。
 
 - 版、状態、制定日、改訂日、著者は、AGENTS.md冒頭のYAMLで管理しています。各ページの規約情報も、ここから表示します。
 - 日本語が正本で、英語は対訳です。
@@ -133,9 +135,11 @@ If a project needs a local copy, retain the upstream version and SHA. It is not 
 
 ## Current publication status
 
-**Version 1.0.0 is Approved.** Hiroshi (Kōji) Komatsuzaki explicitly approved it in this conversation; the status was updated on 2026-10-26. The [approval record](https://github.com/kojikomatsuzaki/development-standards/pull/4) identifies the reviewed commit and states that AI transcribed the conversation. It is distinct from a GitHub review posted personally by the owner.
+**Version 2.0.0 is a Draft awaiting approval.** It proposes adding preservation and verification of stored source values, types, and display formats to section 3. Version 1.0.0 remains the previously approved version.
 
-The approved standards body is at commit `fef2d0598f1f828cf18265894d06b2b0de019486`. Check the opening YAML in AGENTS.md for status and approval metadata. License selection and adoption in another project remain separate decisions.
+Hiroshi (Kōji) Komatsuzaki explicitly approved Version 1.0.0 in the conversation of 2026-10-26; the status was updated on 2026-10-26. The [approval record](https://github.com/kojikomatsuzaki/development-standards/pull/4) identifies the reviewed commit and states that AI transcribed the conversation. It is distinct from a GitHub review posted personally by the owner.
+
+The approved 1.0.0 standards body is at commit `fef2d0598f1f828cf18265894d06b2b0de019486`. Check the opening YAML in AGENTS.md for the new version’s status. Version 1.0.0 approval metadata remains available at its fixed revision and approval record. License selection and adoption in another project remain separate decisions.
 
 - Version, status, dates, and author are managed in the opening YAML of AGENTS.md. Site metadata is generated from it.
 - Japanese is authoritative; English is a translation.
