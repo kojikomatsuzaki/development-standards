@@ -90,6 +90,14 @@
 - [承認記録](https://github.com/kojikomatsuzaki/development-standards/pull/6)は会話からのAI転記。本人によるGitHubレビューとは区別する。
 - 1.0.0の承認は維持し、ライセンスは未決定。他プロジェクトへの採用は個別承認・固定参照とする。過去の作業に遡及適用しない。
 
+## D012：CI/CDとリスクに応じた品質保証（提案）
+
+- 判断案：第11節にCIの限界、独立検収・証跡監査、CD前の人間の受入・公開判断と残存リスク、公開後のフィードバックと回帰テストを追加する。
+- 理由：2026-12-31の小松崎浩司との会話で、検証の合格は全範囲の完全性を保証しないこと、カウンターチェックと人間の関与で見落としを減らし責任を明確にすること、速度・手間とのトレードオフを考慮することを共有した。
+- 代替案：CI合格のみで公開を判断する、すべての変更に一律の検収・監査を課す。いずれも採用せず、リスクに応じた必要十分な検証と明示的な責任分界を選ぶ。
+- 版と影響：独立検証・公開前のリスク明示などの義務を追加するため3.0.0 Draftとする。2.0.0 Approvedと固定採用は維持し、自動・遡及適用しない。第10節の承認手続き、ライセンス、GitHubの保護設定は変更しない。定型処理のコード化に関する既存PR #5は別提案として扱う。
+- 承認：小松崎浩司が「明文化して加筆しておきましょう」と草案作成を依頼した。本文の正式承認は未取得。
+
 <!-- language: en -->
 
 # Design decisions
@@ -181,3 +189,11 @@ Records started: 2026-10-25. D001–D008 describe draft-stage decisions. D009 re
 - Approved scope: Japanese and English standards body at commit `2ad9ca868bec79124c5f745e15b9d16589e35c5f`. The body remains unchanged; only approval metadata and related explanatory records are updated.
 - The [approval record](https://github.com/kojikomatsuzaki/development-standards/pull/6) is an AI transcription of the conversation, not a personal GitHub review.
 - Retain approval of 1.0.0; license remains undecided. Adoption in other projects requires separate approval and fixed references, without retroactive application.
+
+## D012: CI/CD and risk-proportionate quality assurance (proposal)
+
+- Proposed decision: Add the limits of CI, independent acceptance checks and evidence audits, human acceptance and release decisions and residual risks before CD, and post-release feedback and regression tests to section 11.
+- Reason: In the conversation with Hiroshi (Kōji) Komatsuzaki on 2026-12-31, we agreed that passing verification does not guarantee completeness, that counter-checks and human involvement reduce omissions and clarify accountability, and that trade-offs with speed and effort matter.
+- Alternatives: Decide releases solely on passing CI, or impose identical acceptance checks and audits on every change. Instead, choose sufficient risk-proportionate verification and explicit accountability.
+- Version and impact: Propose 3.0.0 Draft because this adds obligations including independent verification and pre-release risk disclosure. Retain 2.0.0 Approved and fixed adoption, with no automatic or retroactive application. Section 10 approval procedures, license, and GitHub protection settings remain unchanged. Existing PR #5 on coding routine processes remains a separate proposal.
+- Approval: Hiroshi (Kōji) Komatsuzaki requested preparation of the draft in conversation (“明文化して加筆しておきましょう”). Formal approval of the body remains pending.
